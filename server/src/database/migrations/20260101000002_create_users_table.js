@@ -13,6 +13,7 @@ exports.up = async (knex) => {
         table.integer('failed_login_attempts').defaultTo(0).comment('Brute force protection');
         table.timestamp('locked_until', { useTz: true }).nullable().comment('Account lock expiry');
         table.timestamps(true, true);
+        table.timestamp('deleted_at', { useTz: true }).nullable().comment('Soft delete timestamp');
 
         table.check("role IN ('admin', 'staff', 'kepala_desa')");
     });

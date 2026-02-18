@@ -3,7 +3,7 @@
 exports.up = async (knex) => {
     await knex.schema.createTable('citizens', (table) => {
         table.uuid('id').primary().defaultTo(knex.raw('gen_random_uuid()'));
-        table.char('nik', 16).unique().notNullable().comment('Nomor Induk Kependudukan');
+        table.string('nik', 16).unique().notNullable().comment('Nomor Induk Kependudukan');
         table.string('full_name', 100).notNullable().comment('Citizen full name');
         table.string('birth_place', 100).notNullable().comment('Place of birth');
         table.date('birth_date').notNullable().comment('Date of birth');
@@ -23,8 +23,8 @@ exports.up = async (knex) => {
         table.string('provinsi', 100).notNullable().comment('Province name');
         table.string('postal_code', 5).nullable().comment('Postal code');
         table.string('phone', 15).nullable().comment('Phone number');
-        table.char('mother_nik', 16).nullable().comment('Biological mother NIK');
-        table.char('father_nik', 16).nullable().comment('Biological father NIK');
+        table.string('mother_nik', 16).nullable().comment('Biological mother NIK');
+        table.string('father_nik', 16).nullable().comment('Biological father NIK');
         table.string('status', 20).defaultTo('active').comment('active, deceased, migrated_out, inactive');
         table.string('photo_url', 500).nullable().comment('Path to citizen photo');
         table.text('notes').nullable().comment('Administrative notes');

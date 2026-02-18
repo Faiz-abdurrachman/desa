@@ -3,7 +3,7 @@
 exports.up = async (knex) => {
     await knex.schema.createTable('family_cards', (table) => {
         table.uuid('id').primary().defaultTo(knex.raw('gen_random_uuid()'));
-        table.char('kk_number', 16).unique().notNullable().comment('Nomor Kartu Keluarga');
+        table.string('kk_number', 16).unique().notNullable().comment('Nomor Kartu Keluarga');
         table.uuid('head_citizen_id').notNullable().references('id').inTable('citizens').onDelete('RESTRICT');
         table.text('address').notNullable().comment('KK registered address');
         table.string('rt', 3).notNullable();

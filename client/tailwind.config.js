@@ -21,6 +21,7 @@ export default {
                 },
                 sidebar: '#1e293b',
                 'sidebar-hover': '#334155',
+                border: '#e2e8f0', // Slate-200 for borders
             },
             fontFamily: {
                 sans: ['Inter', 'system-ui', 'sans-serif'],
