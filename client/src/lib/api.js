@@ -38,6 +38,11 @@ api.interceptors.response.use(
     async (error) => {
         const originalRequest = error.config
 
+        // Skip 401 interception for refresh endpoint to prevail recursive loop
+        if (originalRequest.url.includes('/auth/refresh')) {
+            return Promise.reject(error)
+        }
+
         if (error.response?.status === 401 && !originalRequest._retry) {
             if (isRefreshing) {
                 return new Promise((resolve, reject) => {

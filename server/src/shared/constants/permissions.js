@@ -17,7 +17,7 @@ const PERMISSION_MATRIX = {
         'dashboard:view',
         'report:generate', 'report:export',
         'audit:read',
-        'user:manage',
+        'user:read', 'user:create', 'user:update', 'user:delete',
         'settings:manage',
     ],
     [ROLES.STAFF]: [
